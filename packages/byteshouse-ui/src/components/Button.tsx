@@ -50,6 +50,7 @@ const variantStyles: Record<ButtonVariant, { base: string; style: Record<string,
       border: 'none',
       padding: '0',
       height: 'auto',
+      minHeight: 'unset',
     },
   },
   destructive: {
@@ -64,30 +65,33 @@ const variantStyles: Record<ButtonVariant, { base: string; style: Record<string,
 
 const sizeStyles: Record<ButtonSize, { className: string; style: Record<string, string> }> = {
   sm: {
-    className: 'inline-flex items-center gap-1.5',
+    className: 'inline-flex items-center justify-center gap-1.5',
     style: {
-      padding: 'var(--space-1) var(--space-3)',
+      height: '28px',
+      padding: '0 var(--space-3)',
+      fontSize: 'var(--text-xs)',
+      fontWeight: 'var(--font-medium)',
+      borderRadius: 'var(--radius-xs)',
+    },
+  },
+  md: {
+    className: 'inline-flex items-center justify-center gap-2',
+    style: {
+      height: '34px',
+      padding: '0 var(--space-4)',
       fontSize: 'var(--text-sm)',
       fontWeight: 'var(--font-medium)',
       borderRadius: 'var(--radius-sm)',
     },
   },
-  md: {
-    className: 'inline-flex items-center gap-2',
+  lg: {
+    className: 'inline-flex items-center justify-center gap-2',
     style: {
-      padding: 'var(--space-2) var(--space-4)',
+      height: '40px',
+      padding: '0 var(--space-8)',
       fontSize: 'var(--text-sm)',
       fontWeight: 'var(--font-medium)',
-      borderRadius: 'var(--radius-md)',
-    },
-  },
-  lg: {
-    className: 'inline-flex items-center gap-2',
-    style: {
-      padding: 'var(--space-3) var(--space-6)',
-      fontSize: 'var(--text-base)',
-      fontWeight: 'var(--font-medium)',
-      borderRadius: 'var(--radius-md)',
+      borderRadius: 'var(--radius-sm)',
     },
   },
 }
