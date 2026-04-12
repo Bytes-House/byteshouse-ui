@@ -1,0 +1,221 @@
+/* ─── Radix Colors — base scales ───────────────────────────────────────────── */
+
+@import '@radix-ui/colors/blue.css';
+@import '@radix-ui/colors/blue-alpha.css';
+@import '@radix-ui/colors/blue-dark.css';
+@import '@radix-ui/colors/blue-dark-alpha.css';
+@import '@radix-ui/colors/gray.css';
+@import '@radix-ui/colors/gray-alpha.css';
+@import '@radix-ui/colors/gray-dark.css';
+@import '@radix-ui/colors/gray-dark-alpha.css';
+@import '@radix-ui/colors/red.css';
+@import '@radix-ui/colors/red-alpha.css';
+@import '@radix-ui/colors/red-dark.css';
+@import '@radix-ui/colors/red-dark-alpha.css';
+@import '@radix-ui/colors/green.css';
+@import '@radix-ui/colors/green-alpha.css';
+@import '@radix-ui/colors/green-dark.css';
+@import '@radix-ui/colors/green-dark-alpha.css';
+@import '@radix-ui/colors/amber.css';
+@import '@radix-ui/colors/amber-alpha.css';
+@import '@radix-ui/colors/amber-dark.css';
+@import '@radix-ui/colors/amber-dark-alpha.css';
+@import '@radix-ui/colors/sky.css';
+@import '@radix-ui/colors/sky-alpha.css';
+@import '@radix-ui/colors/sky-dark.css';
+@import '@radix-ui/colors/sky-dark-alpha.css';
+@import '@radix-ui/colors/slate.css';
+@import '@radix-ui/colors/slate-alpha.css';
+@import '@radix-ui/colors/slate-dark.css';
+@import '@radix-ui/colors/slate-dark-alpha.css';
+@import '@radix-ui/colors/black-alpha.css';
+@import '@radix-ui/colors/white-alpha.css';
+
+/* ─── Semantic tokens — light mode ─────────────────────────────────────────── */
+/*
+  Radix steps reference:
+  1-2   → backgrounds
+  3-4   → UI element backgrounds (hover, active)
+  5-6   → borders, separators
+  7-8   → interactive borders, focus rings
+  9-10  → solid fills (buttons, badges)
+  11    → colored text on neutral background
+  12    → high contrast text
+*/
+
+:root {
+
+  /* ─── Surface ─────────────────────────────────────────────────────────────── */
+
+  --color-bg:              var(--gray-1);
+  --color-surface:         #ffffff;
+  --color-surface-raised:  var(--gray-2);
+  --color-overlay:         var(--black-a8);    /* modal backdrops */
+
+  /* ─── Text ────────────────────────────────────────────────────────────────── */
+
+  --color-text:            var(--slate-12);
+  --color-text-secondary:  var(--slate-11);
+  --color-text-disabled:   var(--slate-8);
+
+  /* ─── Accent — Byteshouse blue ────────────────────────────────────────────── */
+
+  --color-accent:          var(--blue-9);
+  --color-accent-hover:    var(--blue-10);
+  --color-accent-subtle:   var(--blue-3);
+  --color-accent-text:     var(--blue-11);
+  --color-on-accent:       #ffffff;            /* text ON solid accent fill */
+
+  /* ─── Border ──────────────────────────────────────────────────────────────── */
+
+  --color-border:          var(--gray-6);
+  --color-border-subtle:   var(--gray-4);
+  --color-input:           var(--gray-7);      /* stronger border for inputs */
+
+  /* ─── Semantic — Success ──────────────────────────────────────────────────── */
+
+  --color-success:         var(--green-9);
+  --color-success-hover:   var(--green-10);
+  --color-success-subtle:  var(--green-3);
+  --color-success-text:    var(--green-11);
+  --color-on-success:      #ffffff;
+
+  /* ─── Semantic — Warning ──────────────────────────────────────────────────── */
+
+  --color-warning:         var(--amber-9);
+  --color-warning-hover:   var(--amber-10);
+  --color-warning-subtle:  var(--amber-3);
+  --color-warning-text:    var(--amber-11);
+  --color-on-warning:      var(--amber-12);    /* amber is light — dark text */
+
+  /* ─── Semantic — Danger ───────────────────────────────────────────────────── */
+
+  --color-danger:          var(--red-9);
+  --color-danger-hover:    var(--red-10);
+  --color-danger-subtle:   var(--red-3);
+  --color-danger-text:     var(--red-11);
+  --color-on-danger:       #ffffff;
+
+  /* ─── Semantic — Info ─────────────────────────────────────────────────────── */
+
+  --color-info:            var(--sky-9);
+  --color-info-hover:      var(--sky-10);
+  --color-info-subtle:     var(--sky-3);
+  --color-info-text:       var(--sky-11);
+  --color-on-info:         #ffffff;
+
+  /* ─── Spacing ─────────────────────────────────────────────────────────────── */
+
+  --space-1:   4px;
+  --space-2:   8px;
+  --space-3:   12px;
+  --space-4:   16px;
+  --space-5:   20px;
+  --space-6:   24px;
+  --space-8:   32px;
+  --space-10:  40px;
+  --space-12:  48px;
+  --space-16:  64px;
+
+  /* ─── Radius ──────────────────────────────────────────────────────────────── */
+
+  --radius-xs:   4px;
+  --radius-sm:   8px;
+  --radius-md:   12px;
+  --radius-lg:   18px;
+  --radius-full: 9999px;
+
+  /* ─── Typography ──────────────────────────────────────────────────────────── */
+
+  --font-sans: "Manrope Variable", system-ui, -apple-system, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, monospace;
+
+  --text-xs:      11px;
+  --text-sm:      13px;
+  --text-base:    15px;
+  --text-lg:      17px;
+  --text-xl:      21px;
+  --text-2xl:     28px;
+  --text-3xl:     36px;
+  --text-display: 48px;
+
+  --leading-tight:   1.2;
+  --leading-normal:  1.5;
+  --leading-relaxed: 1.7;
+
+  --font-normal:   400;
+  --font-medium:   500;
+  --font-semibold: 600;
+  --font-bold:     700;
+
+  /* ─── Shadow — using Radix alpha for consistency ──────────────────────────── */
+
+  --shadow-sm: 0 1px 2px var(--black-a3), 0 1px 3px var(--black-a2);
+  --shadow-md: 0 4px 6px var(--black-a5), 0 2px 4px var(--black-a3);
+  --shadow-lg: 0 10px 20px var(--black-a6), 0 4px 8px var(--black-a4);
+
+  /* ─── Focus ring — Apple/Vercel double ring ───────────────────────────────── */
+
+  --focus-ring: 0 0 0 2px var(--color-bg), 0 0 0 4px var(--color-accent);
+
+  /* ─── Transitions ─────────────────────────────────────────────────────────── */
+
+  --transition-base:   150ms ease;   /* hovers, quick interactions */
+  --transition-smooth: 250ms ease;   /* modals, panels, reveals */
+}
+
+
+/* ─── Dark mode ──────────────────────────────────────────────────────────────
+   Radix Colors v3 defines dark values under `.dark, .dark-theme` selectors.
+   Adding .dark to <html> activates all Radix dark scales automatically.
+   Semantic tokens reference the same step numbers — Radix handles the rest.
+   ─────────────────────────────────────────────────────────────────────────── */
+
+.dark {
+  color-scheme: dark;
+
+  --color-bg:              var(--gray-1);
+  --color-surface:         var(--gray-2);
+  --color-surface-raised:  var(--gray-3);
+  --color-overlay:         var(--black-a10);
+
+  --color-text:            var(--slate-12);
+  --color-text-secondary:  var(--slate-11);
+  --color-text-disabled:   var(--slate-8);
+
+  --color-accent:          var(--blue-9);
+  --color-accent-hover:    var(--blue-10);
+  --color-accent-subtle:   var(--blue-3);
+  --color-accent-text:     var(--blue-11);
+
+  --color-border:          var(--gray-6);
+  --color-border-subtle:   var(--gray-4);
+  --color-input:           var(--gray-7);
+
+  --color-success:         var(--green-9);
+  --color-success-hover:   var(--green-10);
+  --color-success-subtle:  var(--green-3);
+  --color-success-text:    var(--green-11);
+
+  --color-warning:         var(--amber-9);
+  --color-warning-hover:   var(--amber-10);
+  --color-warning-subtle:  var(--amber-3);
+  --color-warning-text:    var(--amber-11);
+  --color-on-warning:      var(--amber-12);
+
+  --color-danger:          var(--red-9);
+  --color-danger-hover:    var(--red-10);
+  --color-danger-subtle:   var(--red-3);
+  --color-danger-text:     var(--red-11);
+
+  --color-info:            var(--sky-9);
+  --color-info-hover:      var(--sky-10);
+  --color-info-subtle:     var(--sky-3);
+  --color-info-text:       var(--sky-11);
+
+  --shadow-sm: 0 1px 2px var(--black-a6), 0 1px 3px var(--black-a5);
+  --shadow-md: 0 4px 6px var(--black-a8), 0 2px 4px var(--black-a6);
+  --shadow-lg: 0 10px 20px var(--black-a9), 0 4px 8px var(--black-a7);
+
+  --focus-ring: 0 0 0 2px var(--color-bg), 0 0 0 4px var(--color-accent);
+}

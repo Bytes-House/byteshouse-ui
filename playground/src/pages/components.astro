@@ -1,0 +1,114 @@
+---
+import Base from '../layouts/Base.astro'
+import { Card, CardHeader, CardTitle, CardDescription, CardContent } from 'byteshouse-ui'
+import { Badge } from 'byteshouse-ui'
+import { Button } from 'byteshouse-ui'
+import { Typography } from 'byteshouse-ui'
+
+const components = [
+  {
+    name: 'Typography',
+    href: '/components/typography',
+    description: 'Type scale and semantic variants — display, headings, body, muted.',
+    status: 'stable',
+    variants: ['display', 'h1', 'h2', 'h3', 'body', 'small', 'muted'],
+  },
+  {
+    name: 'Button',
+    href: '/components/button',
+    description: 'Actions and interactions with six variants and three sizes.',
+    status: 'stable',
+    variants: ['primary', 'secondary', 'outline', 'ghost', 'link', 'destructive'],
+  },
+  {
+    name: 'Card',
+    href: '/components/card',
+    description: 'Composable surface containers with header, content, and footer slots.',
+    status: 'stable',
+    variants: ['default', 'flat', 'ghost'],
+  },
+  {
+    name: 'Badge',
+    href: '/components/badge',
+    description: 'Status indicators and labels for surfacing metadata at a glance.',
+    status: 'stable',
+    variants: ['default', 'accent', 'success', 'warning', 'danger', 'info'],
+  },
+]
+
+const planned = [
+  { name: 'Input',       description: 'Text input with label, helper text, and error state.' },
+  { name: 'Select',      description: 'Dropdown selection built on Radix UI.' },
+  { name: 'Dialog',      description: 'Modal dialog with backdrop and focus trap.' },
+  { name: 'Tooltip',     description: 'Contextual information on hover.' },
+  { name: 'Dropdown',    description: 'Menu of actions triggered by a button.' },
+  { name: 'Avatar',      description: 'User representation with image and fallback initials.' },
+  { name: 'Separator',   description: 'Visual divider for sections and lists.' },
+  { name: 'Toast',       description: 'Non-blocking feedback notifications.' },
+]
+---
+
+<Base title="Components">
+  <div class="flex flex-col gap-16">
+
+    <!-- Header -->
+    <div>
+      <Typography variant="h1" client:load>Components</Typography>
+      <Typography variant="muted" as="p" client:load>
+        React components for Bytes-House apps. All consume <code style="font-family: var(--font-mono); font-size: var(--text-sm); background: var(--color-surface-raised); padding: 1px 6px; border-radius: var(--radius-xs); border: 1px solid var(--color-border-subtle)">byteshouse-ui/tokens</code> — zero hardcoded values.
+      </Typography>
+    </div>
+
+    <!-- Available -->
+    <section class="flex flex-col gap-6">
+      <h2 class="font-semibold pb-3 border-b" style="font-size: var(--text-xl); border-color: var(--color-border-subtle)">
+        Available <Badge variant="success" client:load>{components.length} components</Badge>
+      </h2>
+      <div class="grid grid-cols-2 gap-4">
+        {components.map(c => (
+          <a href={c.href} class="group no-underline">
+            <Card hoverable variant="flat" client:load>
+              <CardContent client:load>
+                <div class="flex flex-col gap-3">
+                  <div class="flex items-center justify-between gap-4">
+                    <CardTitle client:load>{c.name}</CardTitle>
+                    <Badge variant="success" size="sm" class="shrink-0" client:load>Stable</Badge>
+                  </div>
+                  <CardDescription client:load>{c.description}</CardDescription>
+                  <div class="flex flex-wrap gap-1.5">
+                    {c.variants.map(v => (
+                      <Badge variant="default" size="sm" style="margin-left: 0" client:load>{v}</Badge>
+                    ))}
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <!-- Planned -->
+    <section class="flex flex-col gap-6">
+      <h2 class="font-semibold pb-3 border-b" style="font-size: var(--text-xl); border-color: var(--color-border-subtle)">
+        Planned <Badge variant="default" client:load>{planned.length} components</Badge>
+      </h2>
+      <div class="grid grid-cols-2 gap-4">
+        {planned.map(c => (
+          <Card variant="flat" client:load>
+            <CardContent client:load>
+              <div class="flex items-start justify-between gap-4">
+                <div class="flex flex-col gap-1 flex-1 min-w-0">
+                  <CardTitle client:load>{c.name}</CardTitle>
+                  <CardDescription client:load>{c.description}</CardDescription>
+                </div>
+                <Badge variant="default" size="sm" class="shrink-0" client:load>Planned</Badge>
+              </div>
+            </CardContent>
+          </Card>
+        ))}
+      </div>
+    </section>
+
+  </div>
+</Base>

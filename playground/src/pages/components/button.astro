@@ -1,0 +1,71 @@
+---
+import Base from '../../layouts/Base.astro'
+import { Button } from 'byteshouse-ui'
+---
+
+<Base title="Button">
+  <div class="flex flex-col gap-16">
+
+    <!-- Header -->
+    <div>
+      <h1 class="font-bold" style="font-size: var(--text-3xl)">Button</h1>
+      <p style="font-size: var(--text-base); color: var(--color-text-secondary); margin-top: var(--space-2)">
+        Actions and interactions across all Bytes-House projects.
+      </p>
+    </div>
+
+    <!-- Variants -->
+    <section class="flex flex-col gap-6">
+      <h2 class="font-semibold pb-3 border-b" style="font-size: var(--text-xl); border-color: var(--color-border-subtle)">Variants</h2>
+      <div class="flex flex-wrap gap-3">
+        <Button variant="primary" client:load>Primary</Button>
+        <Button variant="secondary" client:load>Secondary</Button>
+        <Button variant="outline" client:load>Outline</Button>
+        <Button variant="ghost" client:load>Ghost</Button>
+        <Button variant="link" client:load>Link</Button>
+        <Button variant="destructive" client:load>Destructive</Button>
+      </div>
+    </section>
+
+    <!-- Sizes -->
+    <section class="flex flex-col gap-6">
+      <h2 class="font-semibold pb-3 border-b" style="font-size: var(--text-xl); border-color: var(--color-border-subtle)">Sizes</h2>
+      <div class="flex flex-wrap items-center gap-3">
+        <Button size="sm" client:load>Small</Button>
+        <Button size="md" client:load>Medium</Button>
+        <Button size="lg" client:load>Large</Button>
+      </div>
+    </section>
+
+    <!-- States -->
+    <section class="flex flex-col gap-6">
+      <h2 class="font-semibold pb-3 border-b" style="font-size: var(--text-xl); border-color: var(--color-border-subtle)">States</h2>
+      <div class="flex flex-wrap gap-3">
+        <Button variant="primary" client:load>Default</Button>
+        <Button variant="primary" disabled client:load>Disabled</Button>
+        <Button variant="primary" loading client:load>Loading</Button>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <Button variant="secondary" client:load>Default</Button>
+        <Button variant="secondary" disabled client:load>Disabled</Button>
+        <Button variant="secondary" loading client:load>Loading</Button>
+      </div>
+    </section>
+
+    <!-- Composition -->
+    <section class="flex flex-col gap-6">
+      <h2 class="font-semibold pb-3 border-b" style="font-size: var(--text-xl); border-color: var(--color-border-subtle)">Composition</h2>
+      <div class="flex flex-col gap-4 p-8 rounded-2xl" style="background: var(--color-surface); box-shadow: var(--shadow-sm); max-width: 400px">
+        <div>
+          <p class="font-semibold" style="font-size: var(--text-lg); margin: 0">Delete project</p>
+          <p style="font-size: var(--text-sm); color: var(--color-text-secondary); margin: var(--space-1) 0 0">This action cannot be undone.</p>
+        </div>
+        <div class="flex gap-2 justify-end">
+          <Button variant="ghost" client:load>Cancel</Button>
+          <Button variant="destructive" client:load>Delete</Button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</Base>

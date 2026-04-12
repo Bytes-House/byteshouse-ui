@@ -1,0 +1,127 @@
+---
+import Base from '../../layouts/Base.astro'
+import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from 'byteshouse-ui'
+import { Button } from 'byteshouse-ui'
+---
+
+<Base title="Card">
+  <div class="flex flex-col gap-16">
+
+    <!-- Header -->
+    <div>
+      <h1 class="font-bold" style="font-size: var(--text-3xl)">Card</h1>
+      <p style="font-size: var(--text-base); color: var(--color-text-secondary); margin-top: var(--space-2)">
+        Surface containers for grouping related content and actions.
+      </p>
+    </div>
+
+    <!-- Variants -->
+    <section class="flex flex-col gap-6">
+      <h2 class="font-semibold pb-3 border-b" style="font-size: var(--text-xl); border-color: var(--color-border-subtle)">Variants</h2>
+      <div class="grid grid-cols-3 gap-4">
+        <div class="flex flex-col gap-2">
+          <span style="font-size: var(--text-xs); color: var(--color-text-disabled); font-family: monospace">default</span>
+          <Card client:load>
+            <CardContent client:load>
+              <p style="margin: 0; font-size: var(--text-sm); color: var(--color-text)">White surface with subtle shadow.</p>
+            </CardContent>
+          </Card>
+        </div>
+        <div class="flex flex-col gap-2">
+          <span style="font-size: var(--text-xs); color: var(--color-text-disabled); font-family: monospace">flat</span>
+          <Card variant="flat" client:load>
+            <CardContent client:load>
+              <p style="margin: 0; font-size: var(--text-sm); color: var(--color-text)">White surface with border, no shadow.</p>
+            </CardContent>
+          </Card>
+        </div>
+        <div class="flex flex-col gap-2">
+          <span style="font-size: var(--text-xs); color: var(--color-text-disabled); font-family: monospace">ghost</span>
+          <Card variant="ghost" client:load>
+            <CardContent client:load>
+              <p style="margin: 0; font-size: var(--text-sm); color: var(--color-text)">Transparent with border.</p>
+            </CardContent>
+          </Card>
+        </div>
+      </div>
+    </section>
+
+    <!-- Composition -->
+    <section class="flex flex-col gap-6">
+      <h2 class="font-semibold pb-3 border-b" style="font-size: var(--text-xl); border-color: var(--color-border-subtle)">Composition</h2>
+      <div class="grid grid-cols-2 gap-4">
+
+        <!-- Notification card -->
+        <Card client:load>
+          <CardHeader client:load>
+            <CardTitle client:load>Deploy successful</CardTitle>
+            <CardDescription client:load>byteshouse-ui · 2 minutes ago</CardDescription>
+          </CardHeader>
+          <CardContent client:load>
+            <p style="font-size: var(--text-sm); color: var(--color-text-secondary); margin: 0">
+              Production deployment is live. All checks passed.
+            </p>
+          </CardContent>
+          <CardFooter client:load>
+            <Button variant="link" size="sm" client:load>View deployment</Button>
+          </CardFooter>
+        </Card>
+
+        <!-- Stats card -->
+        <Card variant="flat" client:load>
+          <CardHeader client:load>
+            <CardDescription client:load>Monthly revenue</CardDescription>
+            <CardTitle client:load>
+              <span style="font-size: var(--text-3xl); font-weight: var(--font-bold)">R$ 12.400</span>
+            </CardTitle>
+          </CardHeader>
+          <CardContent client:load>
+            <p style="font-size: var(--text-sm); color: var(--color-success-text); margin: 0">
+              ↑ 12% from last month
+            </p>
+          </CardContent>
+        </Card>
+
+        <!-- Action card -->
+        <Card client:load>
+          <CardHeader client:load>
+            <CardTitle client:load>Upgrade your plan</CardTitle>
+            <CardDescription client:load>Unlock unlimited projects and priority support.</CardDescription>
+          </CardHeader>
+          <CardContent client:load>
+            <Button variant="primary" client:load>Upgrade to Pro</Button>
+          </CardContent>
+        </Card>
+
+        <!-- Destructive card -->
+        <Card variant="flat" client:load>
+          <CardHeader client:load>
+            <CardTitle client:load>Delete account</CardTitle>
+            <CardDescription client:load>This will permanently delete your account and all data.</CardDescription>
+          </CardHeader>
+          <CardFooter client:load class="justify-end gap-2">
+            <Button variant="ghost" size="sm" client:load>Cancel</Button>
+            <Button variant="destructive" size="sm" client:load>Delete account</Button>
+          </CardFooter>
+        </Card>
+
+      </div>
+    </section>
+
+    <!-- Hoverable -->
+    <section class="flex flex-col gap-6">
+      <h2 class="font-semibold pb-3 border-b" style="font-size: var(--text-xl); border-color: var(--color-border-subtle)">Hoverable</h2>
+      <div class="grid grid-cols-3 gap-4">
+        {['Design System', 'Components', 'Tokens'].map(title => (
+          <Card hoverable client:load>
+            <CardContent client:load>
+              <CardTitle client:load>{title}</CardTitle>
+              <CardDescription client:load>Click to explore</CardDescription>
+            </CardContent>
+          </Card>
+        ))}
+      </div>
+    </section>
+
+  </div>
+</Base>

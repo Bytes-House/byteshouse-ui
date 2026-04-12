@@ -1,0 +1,12 @@
+{
+  "name": "byteshouse-ui-workspace",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "pnpm --filter playground dev",
+    "build": "pnpm --filter byteshouse-ui build",
+    "lint": "pnpm -r lint",
+    "type:check": "pnpm -r type:check"
+  }
+}
