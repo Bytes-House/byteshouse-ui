@@ -2,6 +2,10 @@
   "name": "byteshouse-ui",
   "version": "0.0.1",
   "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "type:check": "tsc -p tsconfig.json --noEmit"
+  },
   "exports": {
     "./tokens": "./tokens/tokens.css",
     "./styles": "./styles/styles.css",
