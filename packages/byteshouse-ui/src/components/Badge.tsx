@@ -11,48 +11,48 @@ interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
 
 const variantStyle: Record<BadgeVariant, Record<string, string>> = {
   default: {
-    background: 'var(--color-surface-raised)',
-    color:      'var(--color-text-secondary)',
-    border:     '1px solid var(--color-border-subtle)',
+    background: 'var(--bh-color-surface-raised)',
+    color:      'var(--bh-color-text-secondary)',
+    border:     '1px solid var(--bh-color-border-subtle)',
   },
   accent: {
-    background: 'var(--color-accent-subtle)',
-    color:      'var(--color-accent-text)',
+    background: 'var(--bh-color-accent-subtle)',
+    color:      'var(--bh-color-accent-text)',
     border:     '1px solid transparent',
   },
   success: {
-    background: 'var(--color-success-subtle)',
-    color:      'var(--color-success-text)',
+    background: 'var(--bh-color-success-subtle)',
+    color:      'var(--bh-color-success-text)',
     border:     '1px solid transparent',
   },
   warning: {
-    background: 'var(--color-warning-subtle)',
-    color:      'var(--color-warning-text)',
+    background: 'var(--bh-color-warning-subtle)',
+    color:      'var(--bh-color-warning-text)',
     border:     '1px solid transparent',
   },
   danger: {
-    background: 'var(--color-danger-subtle)',
-    color:      'var(--color-danger-text)',
+    background: 'var(--bh-color-danger-subtle)',
+    color:      'var(--bh-color-danger-text)',
     border:     '1px solid transparent',
   },
   info: {
-    background: 'var(--color-info-subtle)',
-    color:      'var(--color-info-text)',
+    background: 'var(--bh-color-info-subtle)',
+    color:      'var(--bh-color-info-text)',
     border:     '1px solid transparent',
   },
 }
 
 const sizeStyle: Record<BadgeSize, Record<string, string>> = {
   sm: {
-    fontSize:     'var(--text-xs)',
-    padding:      '2px var(--space-2)',
-    borderRadius: 'var(--radius-xs)',
+    fontSize:     'var(--bh-text-xs)',
+    padding:      '2px var(--bh-space-2)',
+    borderRadius: 'var(--bh-radius-xs)',
   },
   md: {
-    fontSize:     'var(--text-xs)',
-    fontWeight:   'var(--font-medium)',
-    padding:      'var(--space-1) var(--space-3)',
-    borderRadius: 'var(--radius-sm)',
+    fontSize:     'var(--bh-text-xs)',
+    fontWeight:   'var(--bh-font-medium)',
+    padding:      'var(--bh-space-1) var(--bh-space-3)',
+    borderRadius: 'var(--bh-radius-sm)',
   },
 }
 
@@ -63,10 +63,10 @@ export function Badge({ variant = 'default', size = 'md', children, className, s
       style={{
         ...variantStyle[variant],
         ...sizeStyle[size],
-        fontFamily: 'var(--font-sans)',
-        lineHeight: 'var(--leading-normal)',
-        transition: `background var(--transition-base), color var(--transition-base)`,
-        marginLeft: 'var(--space-2)',
+        fontFamily: 'var(--bh-font-sans)',
+        lineHeight: 'var(--bh-leading-normal)',
+        transition: `background var(--bh-transition-base), color var(--bh-transition-base)`,
+        marginLeft: 'var(--bh-space-2)',
         verticalAlign: 'middle',
         ...style,
       }}

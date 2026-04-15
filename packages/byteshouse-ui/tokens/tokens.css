@@ -47,121 +47,121 @@
 
   /* ─── Surface ─────────────────────────────────────────────────────────────── */
 
-  --color-bg:              var(--gray-1);
-  --color-surface:         #ffffff;
-  --color-surface-raised:  var(--gray-2);
-  --color-overlay:         var(--black-a8);    /* modal backdrops */
+  --bh-color-bg:              var(--gray-1);
+  --bh-color-surface:         #ffffff;
+  --bh-color-surface-raised:  var(--gray-2);
+  --bh-color-overlay:         var(--black-a8);    /* modal backdrops */
 
   /* ─── Text ────────────────────────────────────────────────────────────────── */
 
-  --color-text:            var(--slate-12);
-  --color-text-secondary:  var(--slate-11);
-  --color-text-disabled:   var(--slate-8);
+  --bh-color-text:            var(--slate-12);
+  --bh-color-text-secondary:  var(--slate-11);
+  --bh-color-text-disabled:   var(--slate-8);
 
   /* ─── Accent — Byteshouse blue ────────────────────────────────────────────── */
 
-  --color-accent:          var(--blue-9);
-  --color-accent-hover:    var(--blue-10);
-  --color-accent-subtle:   var(--blue-3);
-  --color-accent-text:     var(--blue-11);
-  --color-on-accent:       #ffffff;            /* text ON solid accent fill */
+  --bh-color-accent:          var(--blue-9);
+  --bh-color-accent-hover:    var(--blue-10);
+  --bh-color-accent-subtle:   var(--blue-3);
+  --bh-color-accent-text:     var(--blue-11);
+  --bh-color-on-accent:       #ffffff;            /* text ON solid accent fill */
 
   /* ─── Border ──────────────────────────────────────────────────────────────── */
 
-  --color-border:          var(--gray-6);
-  --color-border-subtle:   var(--gray-4);
-  --color-input:           var(--gray-7);      /* stronger border for inputs */
+  --bh-color-border:          var(--gray-6);
+  --bh-color-border-subtle:   var(--gray-4);
+  --bh-color-input:           var(--gray-7);      /* stronger border for inputs */
 
   /* ─── Semantic — Success ──────────────────────────────────────────────────── */
 
-  --color-success:         var(--green-9);
-  --color-success-hover:   var(--green-10);
-  --color-success-subtle:  var(--green-3);
-  --color-success-text:    var(--green-11);
-  --color-on-success:      #ffffff;
+  --bh-color-success:         var(--green-9);
+  --bh-color-success-hover:   var(--green-10);
+  --bh-color-success-subtle:  var(--green-3);
+  --bh-color-success-text:    var(--green-11);
+  --bh-color-on-success:      #ffffff;
 
   /* ─── Semantic — Warning ──────────────────────────────────────────────────── */
 
-  --color-warning:         var(--amber-9);
-  --color-warning-hover:   var(--amber-10);
-  --color-warning-subtle:  var(--amber-3);
-  --color-warning-text:    var(--amber-11);
-  --color-on-warning:      var(--amber-12);    /* amber is light — dark text */
+  --bh-color-warning:         var(--amber-9);
+  --bh-color-warning-hover:   var(--amber-10);
+  --bh-color-warning-subtle:  var(--amber-3);
+  --bh-color-warning-text:    var(--amber-11);
+  --bh-color-on-warning:      var(--amber-12);    /* amber is light — dark text */
 
   /* ─── Semantic — Danger ───────────────────────────────────────────────────── */
 
-  --color-danger:          var(--red-9);
-  --color-danger-hover:    var(--red-10);
-  --color-danger-subtle:   var(--red-3);
-  --color-danger-text:     var(--red-11);
-  --color-on-danger:       #ffffff;
+  --bh-color-danger:          var(--red-9);
+  --bh-color-danger-hover:    var(--red-10);
+  --bh-color-danger-subtle:   var(--red-3);
+  --bh-color-danger-text:     var(--red-11);
+  --bh-color-on-danger:       #ffffff;
 
   /* ─── Semantic — Info ─────────────────────────────────────────────────────── */
 
-  --color-info:            var(--sky-9);
-  --color-info-hover:      var(--sky-10);
-  --color-info-subtle:     var(--sky-3);
-  --color-info-text:       var(--sky-11);
-  --color-on-info:         #ffffff;
+  --bh-color-info:            var(--sky-9);
+  --bh-color-info-hover:      var(--sky-10);
+  --bh-color-info-subtle:     var(--sky-3);
+  --bh-color-info-text:       var(--sky-11);
+  --bh-color-on-info:         #ffffff;
 
   /* ─── Spacing ─────────────────────────────────────────────────────────────── */
 
-  --space-1:   4px;
-  --space-2:   8px;
-  --space-3:   12px;
-  --space-4:   16px;
-  --space-5:   20px;
-  --space-6:   24px;
-  --space-8:   32px;
-  --space-10:  40px;
-  --space-12:  48px;
-  --space-16:  64px;
+  --bh-space-1:   4px;
+  --bh-space-2:   8px;
+  --bh-space-3:   12px;
+  --bh-space-4:   16px;
+  --bh-space-5:   20px;
+  --bh-space-6:   24px;
+  --bh-space-8:   32px;
+  --bh-space-10:  40px;
+  --bh-space-12:  48px;
+  --bh-space-16:  64px;
 
   /* ─── Radius ──────────────────────────────────────────────────────────────── */
 
-  --radius-xs:   4px;
-  --radius-sm:   8px;
-  --radius-md:   12px;
-  --radius-lg:   18px;
-  --radius-full: 9999px;
+  --bh-radius-xs:   2px;
+  --bh-radius-sm:   4px;
+  --bh-radius-md:   6px;
+  --bh-radius-lg:   8px;
+  --bh-radius-full: 9999px;
 
   /* ─── Typography ──────────────────────────────────────────────────────────── */
 
-  --font-sans: "Manrope Variable", system-ui, -apple-system, sans-serif;
-  --font-mono: "Geist Mono Variable", ui-monospace, monospace;
+  --bh-font-sans: "Manrope Variable", system-ui, -apple-system, sans-serif;
+  --bh-font-mono: "Geist Mono Variable", ui-monospace, monospace;
 
-  --text-xs:      11px;
-  --text-sm:      13px;
-  --text-base:    15px;
-  --text-lg:      17px;
-  --text-xl:      21px;
-  --text-2xl:     28px;
-  --text-3xl:     36px;
-  --text-display: 48px;
+  --bh-text-xs:      11px;
+  --bh-text-sm:      13px;
+  --bh-text-base:    15px;
+  --bh-text-lg:      17px;
+  --bh-text-xl:      21px;
+  --bh-text-2xl:     28px;
+  --bh-text-3xl:     36px;
+  --bh-text-display: 48px;
 
-  --leading-tight:   1.2;
-  --leading-normal:  1.5;
-  --leading-relaxed: 1.7;
+  --bh-leading-tight:   1.2;
+  --bh-leading-normal:  1.5;
+  --bh-leading-relaxed: 1.7;
 
-  --font-normal:   400;
-  --font-medium:   500;
-  --font-semibold: 600;
-  --font-bold:     700;
+  --bh-font-normal:   400;
+  --bh-font-medium:   500;
+  --bh-font-semibold: 600;
+  --bh-font-bold:     700;
 
   /* ─── Shadow — using Radix alpha for consistency ──────────────────────────── */
 
-  --shadow-sm: 0 1px 2px var(--black-a3), 0 1px 3px var(--black-a2);
-  --shadow-md: 0 4px 6px var(--black-a5), 0 2px 4px var(--black-a3);
-  --shadow-lg: 0 10px 20px var(--black-a6), 0 4px 8px var(--black-a4);
+  --bh-shadow-sm: 0 1px 2px var(--black-a3), 0 1px 3px var(--black-a2);
+  --bh-shadow-md: 0 4px 6px var(--black-a5), 0 2px 4px var(--black-a3);
+  --bh-shadow-lg: 0 10px 20px var(--black-a6), 0 4px 8px var(--black-a4);
 
   /* ─── Focus ring — Apple/Vercel double ring ───────────────────────────────── */
 
-  --focus-ring: 0 0 0 2px var(--color-bg), 0 0 0 4px var(--color-accent);
+  --bh-focus-ring: 0 0 0 2px var(--bh-color-bg), 0 0 0 4px var(--bh-color-accent);
 
   /* ─── Transitions ─────────────────────────────────────────────────────────── */
 
-  --transition-base:   150ms ease;   /* hovers, quick interactions */
-  --transition-smooth: 250ms ease;   /* modals, panels, reveals */
+  --bh-transition-base:   150ms ease;   /* hovers, quick interactions */
+  --bh-transition-smooth: 250ms ease;   /* modals, panels, reveals */
 }
 
 
@@ -174,48 +174,48 @@
 .dark {
   color-scheme: dark;
 
-  --color-bg:              var(--gray-1);
-  --color-surface:         var(--gray-2);
-  --color-surface-raised:  var(--gray-3);
-  --color-overlay:         var(--black-a10);
+  --bh-color-bg:              var(--gray-1);
+  --bh-color-surface:         var(--gray-2);
+  --bh-color-surface-raised:  var(--gray-3);
+  --bh-color-overlay:         var(--black-a10);
 
-  --color-text:            var(--slate-12);
-  --color-text-secondary:  var(--slate-11);
-  --color-text-disabled:   var(--slate-8);
+  --bh-color-text:            var(--slate-12);
+  --bh-color-text-secondary:  var(--slate-11);
+  --bh-color-text-disabled:   var(--slate-8);
 
-  --color-accent:          var(--blue-9);
-  --color-accent-hover:    var(--blue-10);
-  --color-accent-subtle:   var(--blue-3);
-  --color-accent-text:     var(--blue-11);
+  --bh-color-accent:          var(--blue-9);
+  --bh-color-accent-hover:    var(--blue-10);
+  --bh-color-accent-subtle:   var(--blue-3);
+  --bh-color-accent-text:     var(--blue-11);
 
-  --color-border:          var(--gray-6);
-  --color-border-subtle:   var(--gray-4);
-  --color-input:           var(--gray-7);
+  --bh-color-border:          var(--gray-6);
+  --bh-color-border-subtle:   var(--gray-4);
+  --bh-color-input:           var(--gray-7);
 
-  --color-success:         var(--green-9);
-  --color-success-hover:   var(--green-10);
-  --color-success-subtle:  var(--green-3);
-  --color-success-text:    var(--green-11);
+  --bh-color-success:         var(--green-9);
+  --bh-color-success-hover:   var(--green-10);
+  --bh-color-success-subtle:  var(--green-3);
+  --bh-color-success-text:    var(--green-11);
 
-  --color-warning:         var(--amber-9);
-  --color-warning-hover:   var(--amber-10);
-  --color-warning-subtle:  var(--amber-3);
-  --color-warning-text:    var(--amber-11);
-  --color-on-warning:      var(--amber-12);
+  --bh-color-warning:         var(--amber-9);
+  --bh-color-warning-hover:   var(--amber-10);
+  --bh-color-warning-subtle:  var(--amber-3);
+  --bh-color-warning-text:    var(--amber-11);
+  --bh-color-on-warning:      var(--amber-12);
 
-  --color-danger:          var(--red-9);
-  --color-danger-hover:    var(--red-10);
-  --color-danger-subtle:   var(--red-3);
-  --color-danger-text:     var(--red-11);
+  --bh-color-danger:          var(--red-9);
+  --bh-color-danger-hover:    var(--red-10);
+  --bh-color-danger-subtle:   var(--red-3);
+  --bh-color-danger-text:     var(--red-11);
 
-  --color-info:            var(--sky-9);
-  --color-info-hover:      var(--sky-10);
-  --color-info-subtle:     var(--sky-3);
-  --color-info-text:       var(--sky-11);
+  --bh-color-info:            var(--sky-9);
+  --bh-color-info-hover:      var(--sky-10);
+  --bh-color-info-subtle:     var(--sky-3);
+  --bh-color-info-text:       var(--sky-11);
 
-  --shadow-sm: 0 1px 2px var(--black-a6), 0 1px 3px var(--black-a5);
-  --shadow-md: 0 4px 6px var(--black-a8), 0 2px 4px var(--black-a6);
-  --shadow-lg: 0 10px 20px var(--black-a9), 0 4px 8px var(--black-a7);
+  --bh-shadow-sm: 0 1px 2px var(--black-a6), 0 1px 3px var(--black-a5);
+  --bh-shadow-md: 0 4px 6px var(--black-a8), 0 2px 4px var(--black-a6);
+  --bh-shadow-lg: 0 10px 20px var(--black-a9), 0 4px 8px var(--black-a7);
 
-  --focus-ring: 0 0 0 2px var(--color-bg), 0 0 0 4px var(--color-accent);
+  --bh-focus-ring: 0 0 0 2px var(--bh-color-bg), 0 0 0 4px var(--bh-color-accent);
 }

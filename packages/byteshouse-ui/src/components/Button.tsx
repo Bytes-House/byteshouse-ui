@@ -14,31 +14,31 @@ const variantStyles: Record<ButtonVariant, { base: string; style: Record<string,
   primary: {
     base: '',
     style: {
-      background: 'var(--color-accent)',
-      color: 'var(--color-on-accent)',
+      background: 'var(--bh-color-accent)',
+      color: 'var(--bh-color-on-accent)',
     },
   },
   secondary: {
     base: '',
     style: {
-      background: 'var(--color-surface-raised)',
-      color: 'var(--color-text)',
-      border: '1px solid var(--color-border)',
+      background: 'var(--bh-color-surface-raised)',
+      color: 'var(--bh-color-text)',
+      border: '1px solid var(--bh-color-border)',
     },
   },
   outline: {
     base: '',
     style: {
       background: 'transparent',
-      color: 'var(--color-text)',
-      border: '1px solid var(--color-border)',
+      color: 'var(--bh-color-text)',
+      border: '1px solid var(--bh-color-border)',
     },
   },
   ghost: {
     base: '',
     style: {
       background: 'transparent',
-      color: 'var(--color-text)',
+      color: 'var(--bh-color-text)',
       border: 'none',
     },
   },
@@ -46,7 +46,7 @@ const variantStyles: Record<ButtonVariant, { base: string; style: Record<string,
     base: 'underline-offset-4 hover:underline',
     style: {
       background: 'transparent',
-      color: 'var(--color-accent)',
+      color: 'var(--bh-color-accent)',
       border: 'none',
       padding: '0',
       height: 'auto',
@@ -56,9 +56,9 @@ const variantStyles: Record<ButtonVariant, { base: string; style: Record<string,
   destructive: {
     base: '',
     style: {
-      background: 'var(--color-danger-subtle)',
-      color: 'var(--color-danger-text)',
-      border: '1px solid var(--color-danger)',
+      background: 'var(--bh-color-danger-subtle)',
+      color: 'var(--bh-color-danger-text)',
+      border: '1px solid var(--bh-color-danger)',
     },
   },
 }
@@ -68,30 +68,30 @@ const sizeStyles: Record<ButtonSize, { className: string; style: Record<string, 
     className: 'inline-flex items-center justify-center gap-1.5',
     style: {
       height: '28px',
-      padding: '0 var(--space-3)',
-      fontSize: 'var(--text-xs)',
-      fontWeight: 'var(--font-medium)',
-      borderRadius: 'var(--radius-xs)',
+      padding: '0 var(--bh-space-3)',
+      fontSize: 'var(--bh-text-xs)',
+      fontWeight: 'var(--bh-font-medium)',
+      borderRadius: 'var(--bh-radius-xs)',
     },
   },
   md: {
     className: 'inline-flex items-center justify-center gap-2',
     style: {
       height: '34px',
-      padding: '0 var(--space-4)',
-      fontSize: 'var(--text-sm)',
-      fontWeight: 'var(--font-medium)',
-      borderRadius: 'var(--radius-sm)',
+      padding: '0 var(--bh-space-4)',
+      fontSize: 'var(--bh-text-sm)',
+      fontWeight: 'var(--bh-font-medium)',
+      borderRadius: 'var(--bh-radius-sm)',
     },
   },
   lg: {
     className: 'inline-flex items-center justify-center gap-2',
     style: {
       height: '40px',
-      padding: '0 var(--space-8)',
-      fontSize: 'var(--text-sm)',
-      fontWeight: 'var(--font-medium)',
-      borderRadius: 'var(--radius-sm)',
+      padding: '0 var(--bh-space-8)',
+      fontSize: 'var(--bh-text-sm)',
+      fontWeight: 'var(--bh-font-medium)',
+      borderRadius: 'var(--bh-radius-sm)',
     },
   },
 }
@@ -118,12 +118,12 @@ export function Button({
       style={{
         ...variantStyle,
         ...sizeStyle,
-        fontFamily: 'var(--font-sans)',
+        fontFamily: 'var(--bh-font-sans)',
         outline: 'none',
         border: variantStyle.border ?? 'none',
-        transition: `opacity var(--transition-base), background var(--transition-base), color var(--transition-base)`,
+        transition: `opacity var(--bh-transition-base), background var(--bh-transition-base), color var(--bh-transition-base)`,
       }}
-      onFocus={e => { e.currentTarget.style.boxShadow = 'var(--focus-ring)' }}
+      onFocus={e => { e.currentTarget.style.boxShadow = 'var(--bh-focus-ring)' }}
       onBlur={e => { e.currentTarget.style.boxShadow = 'none' }}
       {...props}
     >

@@ -12,19 +12,19 @@ interface CardProps extends HTMLAttributes<HTMLDivElement> {
 
 const cardVariantStyle: Record<CardVariant, Record<string, string>> = {
   default: {
-    background: 'var(--color-surface)',
-    boxShadow: 'var(--shadow-sm)',
+    background: 'var(--bh-color-surface)',
+    boxShadow: 'var(--bh-shadow-sm)',
     border: 'none',
   },
   flat: {
-    background: 'var(--color-surface)',
+    background: 'var(--bh-color-surface)',
     boxShadow: 'none',
-    border: '1px solid var(--color-border-subtle)',
+    border: '1px solid var(--bh-color-border-subtle)',
   },
   ghost: {
     background: 'transparent',
     boxShadow: 'none',
-    border: '1px solid var(--color-border-subtle)',
+    border: '1px solid var(--bh-color-border-subtle)',
   },
 }
 
@@ -34,9 +34,9 @@ export function Card({ variant = 'default', hoverable = false, children, classNa
       className={`${hoverable ? 'transition-shadow cursor-pointer' : ''} ${className ?? ''}`}
       style={{
         ...cardVariantStyle[variant],
-        borderRadius: 'var(--radius-lg)',
+        borderRadius: 'var(--bh-radius-sm)',
         overflow: 'hidden',
-        fontFamily: 'var(--font-sans)',
+        fontFamily: 'var(--bh-font-sans)',
         ...style,
       }}
       {...props}
@@ -57,7 +57,7 @@ export function CardHeader({ children, className, style, ...props }: CardHeaderP
     <div
       className={`flex flex-col gap-1 ${className ?? ''}`}
       style={{
-        padding: 'var(--space-6) var(--space-6) 0',
+        padding: 'var(--bh-space-6) var(--bh-space-6) 0',
         ...style,
       }}
       {...props}
@@ -78,10 +78,10 @@ export function CardTitle({ children, className, style, ...props }: CardTitlePro
     <h3
       className={`${className ?? ''}`}
       style={{
-        fontSize: 'var(--text-lg)',
-        fontWeight: 'var(--font-semibold)',
-        lineHeight: 'var(--leading-tight)',
-        color: 'var(--color-text)',
+        fontSize: 'var(--bh-text-lg)',
+        fontWeight: 'var(--bh-font-semibold)',
+        lineHeight: 'var(--bh-leading-tight)',
+        color: 'var(--bh-color-text)',
         margin: 0,
         ...style,
       }}
@@ -103,9 +103,9 @@ export function CardDescription({ children, className, style, ...props }: CardDe
     <p
       className={`${className ?? ''}`}
       style={{
-        fontSize: 'var(--text-sm)',
-        color: 'var(--color-text-secondary)',
-        lineHeight: 'var(--leading-normal)',
+        fontSize: 'var(--bh-text-sm)',
+        color: 'var(--bh-color-text-secondary)',
+        lineHeight: 'var(--bh-leading-normal)',
         margin: 0,
         ...style,
       }}
@@ -127,7 +127,7 @@ export function CardContent({ children, className, style, ...props }: CardConten
     <div
       className={`${className ?? ''}`}
       style={{
-        padding: 'var(--space-6)',
+        padding: 'var(--bh-space-6)',
         ...style,
       }}
       {...props}
@@ -148,8 +148,8 @@ export function CardFooter({ children, className, style, ...props }: CardFooterP
     <div
       className={`flex items-center ${className ?? ''}`}
       style={{
-        padding: 'var(--space-4) var(--space-6)',
-        borderTop: '1px solid var(--color-border-subtle)',
+        padding: 'var(--bh-space-4) var(--bh-space-6)',
+        borderTop: '1px solid var(--bh-color-border-subtle)',
         ...style,
       }}
       {...props}

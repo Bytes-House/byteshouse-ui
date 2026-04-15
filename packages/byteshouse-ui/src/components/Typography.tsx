@@ -20,13 +20,13 @@ const styles: Record<TypographyVariant, string> = {
 }
 
 const cssVars: Record<TypographyVariant, { fontSize: string; lineHeight: string; color?: string }> = {
-  display: { fontSize: 'var(--text-display)', lineHeight: 'var(--leading-tight)' },
-  h1:      { fontSize: 'var(--text-3xl)',     lineHeight: 'var(--leading-tight)' },
-  h2:      { fontSize: 'var(--text-2xl)',     lineHeight: 'var(--leading-tight)' },
-  h3:      { fontSize: 'var(--text-xl)',      lineHeight: 'var(--leading-normal)' },
-  body:    { fontSize: 'var(--text-base)',    lineHeight: 'var(--leading-relaxed)' },
-  small:   { fontSize: 'var(--text-sm)',      lineHeight: 'var(--leading-normal)' },
-  muted:   { fontSize: 'var(--text-sm)',      lineHeight: 'var(--leading-normal)', color: 'var(--color-text-secondary)' },
+  display: { fontSize: 'var(--bh-text-display)', lineHeight: 'var(--bh-leading-tight)' },
+  h1:      { fontSize: 'var(--bh-text-3xl)',     lineHeight: 'var(--bh-leading-tight)' },
+  h2:      { fontSize: 'var(--bh-text-2xl)',     lineHeight: 'var(--bh-leading-tight)' },
+  h3:      { fontSize: 'var(--bh-text-xl)',      lineHeight: 'var(--bh-leading-normal)' },
+  body:    { fontSize: 'var(--bh-text-base)',    lineHeight: 'var(--bh-leading-relaxed)' },
+  small:   { fontSize: 'var(--bh-text-sm)',      lineHeight: 'var(--bh-leading-normal)' },
+  muted:   { fontSize: 'var(--bh-text-sm)',      lineHeight: 'var(--bh-leading-normal)', color: 'var(--bh-color-text-secondary)' },
 }
 
 const defaultTag: Record<TypographyVariant, ElementType> = {
@@ -46,7 +46,7 @@ export function Typography({ variant = 'body', as, children, className }: Typogr
   return (
     <Tag
       className={`${styles[variant]} ${className ?? ''}`}
-      style={{ fontSize, lineHeight, color: color ?? 'var(--color-text)', margin: 0 }}
+      style={{ fontSize, lineHeight, color: color ?? 'var(--bh-color-text)', margin: 0 }}
     >
       {children}
     </Tag>
