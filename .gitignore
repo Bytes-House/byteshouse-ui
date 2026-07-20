@@ -9,3 +9,6 @@ dist
 .idea
 .vscode
 .cursor
+
+# Astro build cache
+.astro/
