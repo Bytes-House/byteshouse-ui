@@ -23,7 +23,7 @@ import { Button, Select, SelectTrigger, SelectValue, SelectContent, SelectItem }
 ```
 
 Components: `Button` (with `asChild` and `loading`), `Label`, `Input`, `Textarea`,
-`Select`, `Checkbox`, `RadioGroup`, `Switch`, `Progress`, `Tabs`, `Dialog`,
+`Select`, `Checkbox`, `RadioGroup` (and `RadioGroupCard`), `Switch`, `ToggleGroup`, `Collapsible`, `Progress`, `Tabs`, `Dialog`,
 `AlertDialog`, `Popover`, `Tooltip`, `DropdownMenu`, plus `Card`, `Badge` and
 `Typography`.
 
@@ -40,5 +40,5 @@ Rules:
 
 ## Install
 
-Production consumers pin a tag: `"byteshouse-ui": "github:Bytes-House/byteshouse-ui#v0.2.0"`.
+Production consumers pin a tag: `"byteshouse-ui": "github:Bytes-House/byteshouse-ui#v0.3.0"`.
 Local development can use `file:../byteshouse-ui`. The package builds on install (`prepare`).

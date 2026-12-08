@@ -36,6 +36,14 @@ export const RadioGroupItem = React.forwardRef<
   )
 })
 
+/** A radio option drawn as a selectable card. Put any content inside. */
+export const RadioGroupCard = React.forwardRef<
+  React.ElementRef<typeof RadioGroupPrimitive.Item>,
+  React.ComponentPropsWithoutRef<typeof RadioGroupPrimitive.Item>
+>(function RadioGroupCard({ className, ...props }, ref) {
+  return <RadioGroupPrimitive.Item ref={ref} data-slot="radio-group-card" className={cx('bh-radio-card', className)} {...props} />
+})
+
 export const Switch = React.forwardRef<
   React.ElementRef<typeof SwitchPrimitive.Root>,
   React.ComponentPropsWithoutRef<typeof SwitchPrimitive.Root>
