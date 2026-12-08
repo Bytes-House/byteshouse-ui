@@ -18,6 +18,7 @@ export { Checkbox, RadioGroup, RadioGroupItem, RadioGroupCard, Switch } from './
 export { Collapsible, CollapsibleTrigger, CollapsibleContent } from './components/Collapsible'
 export { ToggleGroup, ToggleGroupItem } from './components/ToggleGroup'
 export { Progress } from './components/Progress'
+export type { ProgressProps } from './components/Progress'
 export { Tabs, TabsList, TabsTrigger, TabsContent } from './components/Tabs'
 export {
   Dialog,

@@ -40,5 +40,5 @@ Rules:
 
 ## Install
 
-Production consumers pin a tag: `"byteshouse-ui": "github:Bytes-House/byteshouse-ui#v0.3.0"`.
+Production consumers pin a tag: `"byteshouse-ui": "github:Bytes-House/byteshouse-ui#v0.3.1"`.
 Local development can use `file:../byteshouse-ui`. The package builds on install (`prepare`).
