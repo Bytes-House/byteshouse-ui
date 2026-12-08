@@ -1,6 +1,6 @@
 {
   "name": "byteshouse-ui",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
   "scripts": {
     "dev": "pnpm --dir playground dev",
@@ -11,6 +11,7 @@
   "exports": {
     "./tokens": "./packages/byteshouse-ui/tokens/tokens.css",
     "./styles": "./packages/byteshouse-ui/styles/styles.css",
+    "./components.css": "./packages/byteshouse-ui/styles/components.css",
     ".": "./packages/byteshouse-ui/dist/index.js"
   },
   "files": [
@@ -24,9 +25,6 @@
     "react-dom": ">=18"
   },
   "devDependencies": {
-    "@radix-ui/react-dialog": "^1.1.15",
-    "@radix-ui/react-dropdown-menu": "^2.1.16",
-    "@radix-ui/react-tooltip": "^1.2.8",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
     "lucide-react": "^1.8.0",
@@ -36,6 +34,7 @@
     "typescript": "^6.0.2"
   },
   "dependencies": {
-    "@radix-ui/colors": "^3.0.0"
+    "@radix-ui/colors": "^3.0.0",
+    "radix-ui": "^1.4.3"
   }
 }

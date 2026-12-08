@@ -1,0 +1,401 @@
+/* ─── byteshouse-ui/components ──────────────────────────────────────────────
+   Visual layer for the React components (Radix primitives underneath).
+   Requires byteshouse-ui/tokens. Everything lives in @layer components, so a
+   consumer's utility classes (Tailwind or any later layer) can override it.
+   A product restyles by overriding --bh-* tokens, never by editing here.
+   ─────────────────────────────────────────────────────────────────────────── */
+
+@layer components {
+  /* ─── Shared control metrics ───────────────────────────────────────────── */
+
+  :root {
+    --bh-control-height: 36px;
+    --bh-control-height-sm: 32px;
+    --bh-control-height-lg: 40px;
+    --bh-control-radius: var(--bh-radius-md);
+    --bh-panel-radius: var(--bh-radius-lg);
+    --bh-z-overlay: 50;
+  }
+
+  /* ─── Button ───────────────────────────────────────────────────────────── */
+
+  .bh-button {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    gap: var(--bh-space-2);
+    height: var(--bh-control-height);
+    padding: 0 var(--bh-space-4);
+    border: 1px solid transparent;
+    border-radius: var(--bh-control-radius);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: var(--bh-font-medium);
+    line-height: 1;
+    white-space: nowrap;
+    text-decoration: none;
+    cursor: pointer;
+    outline: none;
+    transition:
+      background-color var(--bh-transition-base),
+      border-color var(--bh-transition-base),
+      color var(--bh-transition-base),
+      box-shadow var(--bh-transition-base);
+  }
+  .bh-button:focus-visible { box-shadow: var(--bh-focus-ring); }
+  .bh-button:disabled,
+  .bh-button[aria-disabled="true"] { opacity: 0.5; pointer-events: none; }
+  .bh-button[aria-busy="true"] { opacity: 0.75; cursor: progress; }
+  .bh-button svg { width: 16px; height: 16px; flex-shrink: 0; pointer-events: none; }
+
+  .bh-button[data-size="sm"] { height: var(--bh-control-height-sm); padding: 0 var(--bh-space-3); gap: 6px; font-size: var(--bh-text-sm); }
+  .bh-button[data-size="lg"] { height: var(--bh-control-height-lg); padding: 0 var(--bh-space-6); }
+  .bh-button[data-size="icon"] { width: var(--bh-control-height); padding: 0; }
+  .bh-button[data-size="icon-sm"] { width: var(--bh-control-height-sm); height: var(--bh-control-height-sm); padding: 0; }
+  .bh-button[data-size="icon-lg"] { width: var(--bh-control-height-lg); height: var(--bh-control-height-lg); padding: 0; }
+
+  .bh-button[data-variant="primary"] { background: var(--bh-color-accent); color: var(--bh-color-on-accent); }
+  .bh-button[data-variant="primary"]:hover { background: var(--bh-color-accent-hover); }
+  .bh-button[data-variant="secondary"] { background: var(--bh-color-surface-raised); color: var(--bh-color-text); }
+  .bh-button[data-variant="secondary"]:hover { background: var(--bh-color-border-subtle); }
+  .bh-button[data-variant="outline"] { background: var(--bh-color-surface); color: var(--bh-color-text); border-color: var(--bh-color-border); }
+  .bh-button[data-variant="outline"]:hover { background: var(--bh-color-surface-raised); }
+  .bh-button[data-variant="ghost"] { background: transparent; color: var(--bh-color-text); }
+  .bh-button[data-variant="ghost"]:hover { background: var(--bh-color-surface-raised); }
+  .bh-button[data-variant="link"] { height: auto; padding: 0; background: transparent; color: var(--bh-color-accent-text); text-underline-offset: 4px; }
+  .bh-button[data-variant="link"]:hover { text-decoration: underline; }
+  .bh-button[data-variant="destructive"] { background: var(--bh-color-danger); color: #fff; }
+  .bh-button[data-variant="destructive"]:hover { background: var(--bh-color-danger-hover); }
+
+  .bh-spinner {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    border: 2px solid currentColor;
+    border-top-color: transparent;
+    border-radius: var(--bh-radius-full);
+    animation: bh-spin 0.7s linear infinite;
+  }
+
+  /* ─── Label, Input, Textarea ───────────────────────────────────────────── */
+
+  .bh-label {
+    font-size: 14px;
+    font-weight: var(--bh-font-medium);
+    line-height: 1.3;
+    color: var(--bh-color-text);
+    user-select: none;
+  }
+  .bh-label:has(+ :disabled),
+  .peer:disabled ~ .bh-label { opacity: 0.6; cursor: not-allowed; }
+
+  .bh-input,
+  .bh-textarea,
+  .bh-select-trigger {
+    width: 100%;
+    min-width: 0;
+    border: 1px solid var(--bh-color-input);
+    border-radius: var(--bh-control-radius);
+    background: var(--bh-color-surface);
+    color: var(--bh-color-text);
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: border-color var(--bh-transition-base), box-shadow var(--bh-transition-base);
+  }
+  .bh-input { height: var(--bh-control-height); padding: 0 var(--bh-space-3); }
+  .bh-textarea { min-height: 80px; padding: var(--bh-space-2) var(--bh-space-3); line-height: var(--bh-leading-normal); resize: vertical; }
+  .bh-input::placeholder,
+  .bh-textarea::placeholder { color: var(--bh-color-text-disabled); }
+  .bh-input:focus-visible,
+  .bh-textarea:focus-visible,
+  .bh-select-trigger:focus-visible { border-color: var(--bh-color-accent); box-shadow: 0 0 0 3px var(--bh-color-accent-subtle); }
+  .bh-input[aria-invalid="true"],
+  .bh-textarea[aria-invalid="true"],
+  .bh-select-trigger[aria-invalid="true"] { border-color: var(--bh-color-danger); }
+  .bh-input:disabled,
+  .bh-textarea:disabled,
+  .bh-select-trigger:disabled { opacity: 0.5; cursor: not-allowed; }
+  .bh-input[type="file"] { padding: 6px var(--bh-space-3); }
+
+  /* ─── Select ───────────────────────────────────────────────────────────── */
+
+  .bh-select-trigger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--bh-space-2);
+    height: var(--bh-control-height);
+    padding: 0 var(--bh-space-3);
+    text-align: left;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .bh-select-trigger[data-size="sm"] { height: var(--bh-control-height-sm); }
+  .bh-select-trigger > span { overflow: hidden; text-overflow: ellipsis; }
+  .bh-select-trigger[data-placeholder] { color: var(--bh-color-text-disabled); }
+  .bh-select-trigger svg { width: 16px; height: 16px; flex-shrink: 0; opacity: 0.6; }
+
+  .bh-select-content { min-width: var(--radix-select-trigger-width); max-height: var(--radix-select-content-available-height); }
+  .bh-select-viewport { padding: var(--bh-space-1); }
+
+  /* ─── Menu surfaces (Select, DropdownMenu, Popover, Tooltip) ───────────── */
+
+  .bh-menu,
+  .bh-popover {
+    z-index: var(--bh-z-overlay);
+    overflow: hidden;
+    border: 1px solid var(--bh-color-border);
+    border-radius: var(--bh-control-radius);
+    background: var(--bh-color-surface);
+    color: var(--bh-color-text);
+    box-shadow: var(--bh-shadow-md);
+  }
+  .bh-menu { min-width: 8rem; padding: var(--bh-space-1); }
+  .bh-popover { width: 18rem; padding: var(--bh-space-4); outline: none; }
+
+  .bh-menu-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--bh-space-2);
+    padding: 6px var(--bh-space-2);
+    border-radius: var(--bh-radius-sm);
+    font-size: 14px;
+    line-height: 1.3;
+    cursor: default;
+    user-select: none;
+    outline: none;
+  }
+  .bh-menu-item[data-inset],
+  .bh-menu-item[data-indicator] { padding-left: var(--bh-space-8); }
+  .bh-menu-item[data-highlighted] { background: var(--bh-color-surface-raised); }
+  .bh-menu-item[data-disabled] { opacity: 0.5; pointer-events: none; }
+  .bh-menu-item[data-variant="destructive"] { color: var(--bh-color-danger-text); }
+  .bh-menu-item[data-variant="destructive"][data-highlighted] { background: var(--bh-color-danger-subtle); }
+  .bh-menu-item svg { width: 16px; height: 16px; flex-shrink: 0; pointer-events: none; }
+  .bh-menu-indicator {
+    position: absolute;
+    left: var(--bh-space-2);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+  }
+  .bh-menu-label { padding: 6px var(--bh-space-2); font-size: var(--bh-text-sm); font-weight: var(--bh-font-semibold); }
+  .bh-menu-label[data-inset] { padding-left: var(--bh-space-8); }
+  .bh-menu-separator { height: 1px; margin: var(--bh-space-1) calc(-1 * var(--bh-space-1)); background: var(--bh-color-border-subtle); }
+  .bh-menu-shortcut { margin-left: auto; font-size: var(--bh-text-xs); letter-spacing: 0.08em; color: var(--bh-color-text-secondary); }
+  .bh-menu-subtrigger-icon { margin-left: auto; }
+
+  .bh-tooltip {
+    z-index: var(--bh-z-overlay);
+    max-width: 18rem;
+    padding: 6px 10px;
+    border-radius: var(--bh-radius-md);
+    background: var(--bh-color-text);
+    color: var(--bh-color-bg);
+    font-size: var(--bh-text-sm);
+    line-height: 1.4;
+  }
+  .bh-tooltip-arrow { fill: var(--bh-color-text); }
+
+  /* ─── Checkbox, Radio, Switch ──────────────────────────────────────────── */
+
+  .bh-checkbox,
+  .bh-radio {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    padding: 0;
+    border: 1px solid var(--bh-color-input);
+    background: var(--bh-color-surface);
+    color: var(--bh-color-on-accent);
+    cursor: pointer;
+    outline: none;
+    transition: background-color var(--bh-transition-base), border-color var(--bh-transition-base);
+  }
+  .bh-checkbox { border-radius: var(--bh-radius-sm); }
+  .bh-radio { border-radius: var(--bh-radius-full); }
+  .bh-checkbox[data-state="checked"],
+  .bh-checkbox[data-state="indeterminate"] { border-color: var(--bh-color-accent); background: var(--bh-color-accent); }
+  .bh-radio[data-state="checked"] { border-color: var(--bh-color-accent); }
+  .bh-checkbox svg { width: 12px; height: 12px; }
+  .bh-radio-indicator { width: 8px; height: 8px; border-radius: var(--bh-radius-full); background: var(--bh-color-accent); }
+  .bh-radio-group { display: grid; gap: var(--bh-space-3); }
+
+  .bh-switch {
+    position: relative;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    width: 36px;
+    height: 20px;
+    padding: 2px;
+    border: none;
+    border-radius: var(--bh-radius-full);
+    background: var(--bh-color-input);
+    cursor: pointer;
+    outline: none;
+    transition: background-color var(--bh-transition-base);
+  }
+  .bh-switch[data-state="checked"] { background: var(--bh-color-accent); }
+  .bh-switch-thumb {
+    display: block;
+    width: 16px;
+    height: 16px;
+    border-radius: var(--bh-radius-full);
+    background: #fff;
+    box-shadow: var(--bh-shadow-sm);
+    transition: transform var(--bh-transition-base);
+  }
+  .bh-switch-thumb[data-state="checked"] { transform: translateX(16px); }
+
+  .bh-checkbox:focus-visible,
+  .bh-radio:focus-visible,
+  .bh-switch:focus-visible { box-shadow: var(--bh-focus-ring); }
+  .bh-checkbox:disabled,
+  .bh-radio:disabled,
+  .bh-switch:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  /* ─── Progress ─────────────────────────────────────────────────────────── */
+
+  .bh-progress {
+    position: relative;
+    width: 100%;
+    height: 8px;
+    overflow: hidden;
+    border-radius: var(--bh-radius-full);
+    background: var(--bh-color-border-subtle);
+  }
+  .bh-progress-indicator {
+    height: 100%;
+    border-radius: var(--bh-radius-full);
+    background: var(--bh-color-accent);
+    transition: width 500ms ease-out, background-color var(--bh-transition-base);
+  }
+  .bh-progress-indicator[data-state="complete"] { background: var(--bh-color-success); }
+
+  /* ─── Tabs ─────────────────────────────────────────────────────────────── */
+
+  .bh-tabs { display: flex; flex-direction: column; gap: var(--bh-space-3); }
+  .bh-tabs-list {
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+    gap: 2px;
+    padding: 3px;
+    border-radius: var(--bh-control-radius);
+    background: var(--bh-color-surface-raised);
+  }
+  .bh-tabs-trigger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 30px;
+    padding: 0 var(--bh-space-3);
+    border: none;
+    border-radius: var(--bh-radius-sm);
+    background: transparent;
+    color: var(--bh-color-text-secondary);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: var(--bh-font-medium);
+    white-space: nowrap;
+    cursor: pointer;
+    outline: none;
+    transition: background-color var(--bh-transition-base), color var(--bh-transition-base);
+  }
+  .bh-tabs-trigger:hover { color: var(--bh-color-text); }
+  .bh-tabs-trigger[data-state="active"] { background: var(--bh-color-surface); color: var(--bh-color-text); box-shadow: var(--bh-shadow-sm); }
+  .bh-tabs-trigger:focus-visible { box-shadow: var(--bh-focus-ring); }
+  .bh-tabs-trigger:disabled { opacity: 0.5; pointer-events: none; }
+  .bh-tabs-content { outline: none; }
+
+  /* ─── Dialog, AlertDialog ──────────────────────────────────────────────── */
+
+  .bh-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: var(--bh-z-overlay);
+    background: var(--bh-color-overlay);
+  }
+  .bh-dialog {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    z-index: var(--bh-z-overlay);
+    display: grid;
+    gap: var(--bh-space-4);
+    width: calc(100% - 2rem);
+    max-width: 32rem;
+    max-height: calc(100dvh - 2rem);
+    overflow-y: auto;
+    padding: var(--bh-space-6);
+    border: 1px solid var(--bh-color-border);
+    border-radius: var(--bh-panel-radius);
+    background: var(--bh-color-surface);
+    color: var(--bh-color-text);
+    box-shadow: var(--bh-shadow-lg);
+    transform: translate(-50%, -50%);
+    outline: none;
+  }
+  .bh-dialog-close {
+    position: absolute;
+    top: var(--bh-space-4);
+    right: var(--bh-space-4);
+    display: inline-flex;
+    padding: 4px;
+    border: none;
+    border-radius: var(--bh-radius-sm);
+    background: transparent;
+    color: var(--bh-color-text-secondary);
+    cursor: pointer;
+    outline: none;
+  }
+  .bh-dialog-close:hover { color: var(--bh-color-text); background: var(--bh-color-surface-raised); }
+  .bh-dialog-close:focus-visible { box-shadow: var(--bh-focus-ring); }
+  .bh-dialog-close svg { width: 16px; height: 16px; }
+  .bh-dialog-header { display: flex; flex-direction: column; gap: 6px; }
+  .bh-dialog-footer { display: flex; flex-direction: column-reverse; gap: var(--bh-space-2); }
+  .bh-dialog-title { margin: 0; font-size: 18px; font-weight: var(--bh-font-semibold); line-height: 1.3; }
+  .bh-dialog-description { margin: 0; font-size: 14px; line-height: var(--bh-leading-normal); color: var(--bh-color-text-secondary); }
+
+  @media (min-width: 640px) {
+    .bh-dialog-header { text-align: left; }
+    .bh-dialog-footer { flex-direction: row; justify-content: flex-end; }
+  }
+
+  /* ─── Motion ───────────────────────────────────────────────────────────── */
+
+  .bh-overlay[data-state="open"] { animation: bh-fade-in var(--bh-transition-smooth); }
+  .bh-overlay[data-state="closed"] { animation: bh-fade-out var(--bh-transition-base); }
+  .bh-dialog[data-state="open"] { animation: bh-dialog-in var(--bh-transition-smooth); }
+  .bh-dialog[data-state="closed"] { animation: bh-dialog-out var(--bh-transition-base); }
+  .bh-menu[data-state="open"],
+  .bh-popover[data-state="open"],
+  .bh-tooltip[data-state="delayed-open"],
+  .bh-tooltip[data-state="instant-open"] { animation: bh-pop-in var(--bh-transition-base); }
+  .bh-menu[data-state="closed"],
+  .bh-popover[data-state="closed"],
+  .bh-tooltip[data-state="closed"] { animation: bh-fade-out 100ms ease; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bh-overlay, .bh-dialog, .bh-menu, .bh-popover, .bh-tooltip { animation: none !important; }
+    .bh-progress-indicator, .bh-switch-thumb { transition: none; }
+    .bh-spinner { animation-duration: 1.5s; }
+  }
+}
+
+@keyframes bh-spin { to { transform: rotate(360deg); } }
+@keyframes bh-fade-in { from { opacity: 0; } }
+@keyframes bh-fade-out { to { opacity: 0; } }
+@keyframes bh-pop-in { from { opacity: 0; transform: scale(0.97); } }
+@keyframes bh-dialog-in { from { opacity: 0; transform: translate(-50%, -48%) scale(0.97); } }
+@keyframes bh-dialog-out { to { opacity: 0; transform: translate(-50%, -48%) scale(0.97); } }
